@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}login-page-body{% endblock %}
+{% block title %}Login - Gestão EPI Smart{% endblock %}
+
+{% block content %}
+<div class="col-md-12">
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-4 p-md-5">
+            
+            <div class="text-center mb-4">
+                <img src="{% static 'images/LOGO_PRINCIPAL.png' %}" alt="Logotipo Gestão EPI Smart" style="height: 300px;">
+            </div>
+
+            <h3 class="text-center fw-bold mb-4">Gestão EPI Smart</h3>
+            
+            {% if form.errors %}
+                <div class="alert alert-danger text-center" role="alert">
+                    Nome de utilizador ou senha inválidos. Tente novamente.
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-floating mb-3">
+                    <input type="text" name="username" class="form-control" id="floatingInput" placeholder="Nome de Utilizador" required>
+                    <label for="floatingInput">Nome de Utilizador</label>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input type="password" name="password" class="form-control" id="floatingPassword" placeholder="Senha" required>
+                    <label for="floatingPassword">Senha</label>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg fw-bold">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
